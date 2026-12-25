@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Um filme sobre nós</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fechado">
+
+<section id="capa">
+  <p class="rotulo" data-de></p>
+  <p class="rotulo fraco">apresenta um filme sobre</p>
+  <h1>nós dois</h1>
+  <p class="linha-para">para <span data-para></span></p>
+  <button id="claquete" aria-label="Começar o filme">
+    <span class="haste"></span><span class="base">ação!</span>
+  </button>
+</section>
+
+<main>
+  <header class="bloco">
+    <p class="rotulo fraco">estrelando</p>
+    <h2><span data-para></span> <em>e</em> <span data-de></span></h2>
+    <p id="contador" hidden></p>
+  </header>
+
+  <section class="bloco">
+    <h3><em>Nossas cenas</em></h3>
+    <p class="nota">arraste para o lado · segure para ver em cores</p>
+    <div class="pelicula">
+      <div id="tela"></div>
+    </div>
+    <p id="legenda" aria-live="polite"></p>
+    <div id="rolo"></div>
+    <div class="botoes"><button id="antes" class="botao claro" aria-label="Cena anterior">‹</button><button id="play" class="botao">pausar</button><button id="depois" class="botao claro" aria-label="Próxima cena">›</button></div>
+  </section>
+
+  <section class="bloco" id="bloco-tv">
+    <h3><em>Bastidores</em></h3>
+    <div class="tv">
+      <video id="video" muted playsinline preload="none" controls></video>
+      <div id="canais"></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="bloco-fitas" hidden>
+    <h3><em>Destaques</em></h3>
+    <div id="fitas"></div>
+  </section>
+
+  <section class="bloco">
+    <h3><em>Abra quando…</em></h3>
+    <div id="cartas"></div>
+  </section>
+
+  <section class="bloco">
+    <h3><em>Cena secreta</em></h3>
+    <div class="raspa"><p id="premio"></p><canvas id="tinta" aria-label="Raspadinha"></canvas></div>
+    <button id="revelar" class="link">revelar sem raspar</button>
+  </section>
+
+  <section class="bloco final">
+    <h3 id="pergunta"></h3>
+    <div class="botoes"><button id="sim" class="botao">SIM</button><button id="nao" class="botao claro">não</button></div>
+    <button id="abrir-secreto" class="secreto">🔒 não aperte</button>
+    <p class="fim">Fim<span>.</span></p>
+    <p class="rotulo fraco">(mentira, a gente continua)</p>
+  </section>
+</main>
+
+<button id="som" hidden aria-label="Ligar ou desligar música">♪</button>
+<dialog id="modal"><div class="folha"><h4></h4><p></p><button class="botao">fechar</button></div></dialog>
+
+<dialog id="secreto">
+  <video id="video-secreto" src="midia/video-secreto.mp4" poster="midia/capas/video-secreto.jpg" playsinline controls preload="none"></video>
+  <button class="botao claro">fechar</button>
+</dialog>
+
+<script src="config.js"></script>
+<script src="midia.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Cinema P&B com um vermelho. Só transform e opacity animam. */
+:root{--preto:#0b0b0b;--carvao:#161616;--branco:#f4f1ea;--cinza:#9a968e;--vermelho:#b3121f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:500;color:var(--branco);background:var(--preto);overflow-x:hidden}
+body.fechado{overflow:hidden;height:100vh;height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+.rotulo{font-size:15px;letter-spacing:.28em;text-transform:uppercase}
+.fraco,.nota{color:var(--cinza)}
+.nota{font-style:italic;font-size:17px}
+h1{font-style:italic;font-weight:600;font-size:clamp(56px,19vw,86px);line-height:1}
+h2{font-size:36px;font-weight:600;line-height:1.1}
+h2 em{color:var(--vermelho)}
+h3{font-size:32px;font-weight:500;margin-bottom:4px}
+
+#capa{position:fixed;inset:0;z-index:10;background:var(--preto);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;transition:opacity .9s ease,visibility 0s .9s}
+body.aberto #capa{opacity:0;visibility:hidden}
+.linha-para{font-style:italic;color:var(--cinza)}
+#claquete{width:190px;margin-top:46px}
+#claquete span{display:block;border:2px solid var(--branco)}
+.haste{height:28px;border-radius:4px 4px 0 0;background:repeating-linear-gradient(115deg,var(--branco) 0 20px,var(--preto) 20px 40px);transform-origin:left bottom;transform:rotate(-17deg);transition:transform .22s cubic-bezier(.6,0,1,1)}
+.bate .haste{transform:rotate(0)}
+.base{height:84px;border-radius:0 0 6px 6px;font-style:italic;font-size:30px;line-height:80px}
+
+main{max-width:480px;margin:auto;padding:0 16px 48px;text-align:center}
+.bloco{padding:44px 0;opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+.bloco.vis{opacity:1;transform:none}
+.bloco+.bloco{border-top:1px solid #2c2c2c}
+#contador{margin-top:8px;color:var(--cinza);font-style:italic}
+
+.pelicula{margin-top:16px;padding:18px 0;background:var(--carvao);position:relative}
+.pelicula:before,.pelicula:after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 8px,var(--branco) 8px 18px,transparent 18px 26px);opacity:.55}
+.pelicula:before{top:5px}.pelicula:after{bottom:5px}
+#tela{position:relative;aspect-ratio:3/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+#tela img.no-ar{opacity:1}
+#tela.cor img{filter:none}
+#legenda{min-height:2.6em;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:24px}
+#rolo{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+#rolo button{flex:none;width:52px;height:68px;opacity:.4;transition:opacity .4s}
+#rolo button[aria-current=true]{opacity:1;outline:2px solid var(--vermelho);outline-offset:-2px}
+#rolo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+
+.botoes{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:18px}
+.botao{background:var(--vermelho);border:1px solid var(--vermelho);padding:9px 26px;font-style:italic;font-size:22px}
+.botao.claro{background:transparent;border-color:var(--branco)}
+.botao:active{transform:scale(.95)}
+.link{margin-top:12px;text-decoration:underline;color:var(--cinza);font-style:italic}
+
+.tv{margin:16px auto 0;max-width:290px;border:1px solid #444;padding:8px}
+.tv video{width:100%;aspect-ratio:9/16;display:block;background:#000;object-fit:cover;filter:grayscale(1)}
+#canais{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#canais button{margin-top:8px;width:34px;height:34px;border:1px solid var(--branco)}
+#canais button[aria-pressed=true]{background:var(--vermelho)}
+#fitas div{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0}
+#fitas img,#fitas video{height:260px;aspect-ratio:9/16;object-fit:cover;scroll-snap-align:center;flex:none;filter:grayscale(1)}
+
+#cartas{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+#cartas button{border:1px solid #6b6862;outline:1px solid #2c2c2c;outline-offset:4px;margin:0 5px;padding:18px 12px;font-style:italic;font-size:25px;transition:transform .2s}
+#cartas button.lida{color:var(--cinza);border-color:var(--vermelho)}
+#cartas button:active{transform:scale(.97)}
+
+.raspa{position:relative;height:170px;margin-top:16px;border:1px solid var(--branco);overflow:hidden}
+#premio{height:100%;display:flex;align-items:center;justify-content:center;padding:20px;font-size:28px;font-style:italic;line-height:1.15}
+#tinta{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
+#tinta.some{opacity:0;pointer-events:none}
+
+.final{padding-bottom:0}
+.final .botoes{min-height:110px}
+#sim,#nao{transition:transform .25s ease}
+.fim{margin-top:56px;font-style:italic;font-size:72px;line-height:1}
+.fim span{color:var(--vermelho)}
+
+dialog{border:0;background:transparent;color:var(--branco);margin:auto;padding:16px;width:min(100%,420px)}
+dialog::backdrop{background:#000d}
+.folha{background:var(--preto);border:1px solid var(--branco);outline:1px solid #444;outline-offset:5px;padding:30px 22px;text-align:center}
+.folha h4{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza);margin-bottom:16px}
+.folha p{font-style:italic;font-size:26px;line-height:1.3;margin-bottom:20px}
+dialog[open] .folha{animation:surge .7s ease}
+@keyframes surge{from{opacity:0}}
+
+.papelzinho{position:fixed;top:-20px;width:8px;height:12px;z-index:30;pointer-events:none;animation:cai 3.2s linear forwards}
+@keyframes cai{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--g))}}
+#som{position:fixed;right:12px;bottom:12px;z-index:11;width:44px;height:44px;border:1px solid var(--branco);border-radius:50%;background:var(--preto)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.secreto{margin-top:30px;border:1px dashed var(--vermelho);padding:12px 26px;font-style:italic;font-size:24px}
+#secreto{text-align:center;padding:12px;width:min(100%,460px)}
+#secreto video{display:block;margin:auto;max-width:100%;max-height:78dvh;aspect-ratio:9/16;background:#000}
+#secreto button{margin-top:12px}
